@@ -41,6 +41,20 @@ h1{font-size:32px;white-space:nowrap;margin:0;letter-spacing:.5px;text-align:cen
 .navin{max-width:520px;margin:0 auto;display:flex;gap:9px}
 .nav button{flex:1;border:0;background:#eef4ff;color:#1456b8;font-size:15.5px;font-weight:600;padding:14px 0;border-radius:13px;cursor:pointer}
 .hidden{display:none}
+.relbtn{display:block;width:100%;border:0;background:#eef7f1;color:#178a50;font-size:15.5px;font-weight:700;padding:13px 0;border-radius:14px;margin:0 0 12px;cursor:pointer}
+.relback{display:block;width:100%;border:0;background:#eef4ff;color:#1456b8;font-size:15.5px;font-weight:700;padding:13px 0;border-radius:14px;margin:0 0 12px;cursor:pointer}
+.cluster{background:#fff;border-radius:18px;padding:14px 8px 6px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.cluster h3{margin:0 0 2px;text-align:center;font-size:16px}
+.cluster .sub{text-align:center;color:#888;font-size:12.5px;margin-bottom:4px}
+.map{position:relative;width:100%}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .ln{stroke:#b9cdbd;stroke-width:2}
+.map .lb{font-size:11px;fill:#555;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.node{position:absolute;transform:translate(-50%,-50%);width:82px;border:0;background:transparent;cursor:pointer;padding:0;text-align:center;font-family:inherit}
+.node img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.node span{display:block;font-size:12.5px;font-weight:700;color:#222;line-height:1.25;margin-top:3px}
+.hubtag{position:absolute;transform:translate(-50%,-50%);background:#178a50;color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.hubtag.blue{background:#1456b8}.hubtag.gray{background:#666}
 .days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
 .days::-webkit-scrollbar{display:none}
 .day{flex:none;border:1px solid #dbe5f5;background:#fff;color:#555;border-radius:14px;padding:8px 13px;text-align:center;cursor:pointer;line-height:1.25}
@@ -54,8 +68,10 @@ h1{font-size:32px;white-space:nowrap;margin:0;letter-spacing:.5px;text-align:cen
 <div id="home">
 <div class="seg"><button id="sw" class="on" onclick="hub('women')">女性</button><button id="sm" onclick="hub('men')">男性</button></div>
 <div class="daynav"><button id="dprev" onclick="stepDay(1)">‹ 前一天</button><span class="cur" id="dcur"></span><button id="dnext" onclick="stepDay(-1)">后一天 ›</button></div><div class="days" id="days"></div><div class="today" id="today"></div>
+<button class="relbtn" onclick="showRel()">关系图 · 他们怎么连在一起 ›</button>
 <div id="list"></div>
 </div>
+<div id="rel" class="hidden"></div>
 <div id="detail" class="hidden"></div>
 </div>
 <div class="nav hidden" id="nav"><div class="navin">
@@ -78,7 +94,7 @@ let saveT=null;window.addEventListener('scroll',()=>{if(!INDETAIL)return;clearTi
 window.addEventListener('pagehide',saveResume);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveResume()});
 function restoreScroll(){const r=RESUME[rkey()];const y=(r&&r.y&&r.y[T])||0;requestAnimationFrame(()=>{window.scrollTo(0,y);setTimeout(()=>window.scrollTo(0,y),60)})}
-function home(){saveResume();INDETAIL=false;$('detail').classList.add('hidden');$('nav').classList.add('hidden');$('home').classList.remove('hidden');
+function home(){saveResume();INDETAIL=false;$('detail').classList.add('hidden');$('nav').classList.add('hidden');$('rel').classList.add('hidden');$('home').classList.remove('hidden');
 
 const days=[...ARCHIVE.days].sort((a,b)=>b.date.localeCompare(a.date));ARCHIVE.days=days;
 if(!SEL||!days.some(x=>x.date===SEL))SEL=days[0].date;
@@ -97,7 +113,7 @@ function openP(i){I=i;const r=RESUME[rkey()];T=(r&&r.tab)||'story';render(false)
 function step(d){saveResume();I=(I+d+D[H].length)%D[H].length;const r=RESUME[rkey()];T=(r&&r.tab)||'story';render(false);restoreScroll()}
 function tab(t){saveResume();T=t;render(false);restoreScroll()}
 function render(top=true){INDETAIL=true;const p=D[H][I];
-$('home').classList.add('hidden');$('detail').classList.remove('hidden');$('nav').classList.remove('hidden');
+$('home').classList.add('hidden');$('rel').classList.add('hidden');$('detail').classList.remove('hidden');$('nav').classList.remove('hidden');
 let body='';
 if(T==='story'){const paras=(Array.isArray(p.story)?p.story:[p.story]).map(t=>`<p>${esc(t).replace(/^(\d{4} 年)/,'<b class="yr">$1</b>')}</p>`).join('');body=`<div class="panel">${paras}<div class="borrow">${esc(p.borrow)}</div></div>`}
 else if(T==='time')body=`<div class="panel"><ul class="tl">${p.timeline.map((t,ti)=>`<li><b>${t[0]}</b><span>${esc(t[1])}${ti===0&&p.nat?' · '+esc(p.nat):''}</span></li>`).join('')}</ul></div>`;
@@ -111,6 +127,48 @@ document.addEventListener('touchend',e=>{if(TX===null)return;const dx=e.changedT
 if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
 if(!$('home').classList.contains('hidden')){if(dx<0&&H==='women')hub('men');else if(dx>0&&H==='men')hub('women')}
 else step(dx<0?1:-1)},{passive:true});
+
+function node(h,i,x,y,label){const p=D[h][i];return `<button class="node" style="left:${x}%;top:${y}%" onclick="openFrom('${h}',${i})"><img src="${p.photo}" alt=""><span>${label}</span></button>`}
+function openFrom(h,i){H=h;$('sw').className=h==='women'?'on':'';$('sm').className=h==='men'?'on':'';$('rel').classList.add('hidden');openP(i)}
+function showRel(){saveResume();INDETAIL=false;$('home').classList.add('hidden');$('rel').classList.add('hidden');$('detail').classList.add('hidden');$('nav').classList.add('hidden');$('rel').classList.remove('hidden');
+$('rel').innerHTML=`
+<button class="relback" onclick="home()">‹ 回首页</button>
+<div class="cluster"><h3>OpenAI 出走组</h3><div class="sub">出来以后，各开一家</div>
+<div class="map" style="aspect-ratio:360/330"><svg viewBox="0 0 360 330" preserveAspectRatio="none">
+<line class="ln" x1="180" y1="62" x2="72" y2="150"/><line class="ln" x1="180" y1="62" x2="288" y2="150"/>
+<line class="ln" x1="180" y1="62" x2="98" y2="262"/><line class="ln" x1="288" y1="150" x2="262" y2="262"/>
+<line class="ln" x1="98" y1="262" x2="262" y2="262"/>
+<text class="lb" x="112" y="98" text-anchor="middle">前同事，手拉手创业</text>
+<text class="lb" x="248" y="98" text-anchor="middle">老同事</text>
+<text class="lb" x="118" y="190" text-anchor="middle">都从这里出来</text>
+<text class="lb" x="180" y="248" text-anchor="middle">姐弟创业，一起管公司</text>
+</svg>
+<div class="hubtag" style="left:50%;top:47%">OpenAI</div>
+${node('women',2,50,19,'Mira Murati')}${node('women',4,20,45,'Lilian Weng')}${node('men',1,80,45,'Andrej Karpathy')}
+${node('women',3,27,79,'Daniela Amodei')}${node('men',2,73,79,'Dario Amodei')}
+</div></div>
+<div class="cluster"><h3>芯片双雄对决</h3><div class="sub">一个卖铲子，一个追着卖</div>
+<div class="map" style="aspect-ratio:360/310"><svg viewBox="0 0 360 310" preserveAspectRatio="none">
+<line class="ln" x1="78" y1="78" x2="282" y2="78"/><line class="ln" x1="282" y1="78" x2="180" y2="218"/>
+<line class="ln" x1="78" y1="78" x2="180" y2="218"/><line class="ln" x1="180" y1="218" x2="302" y2="252"/>
+<text class="lb" x="180" y="62" text-anchor="middle">芯片双雄</text>
+<text class="lb" x="248" y="150" text-anchor="middle">GPU 把 ImageNet 跑飞了</text>
+<text class="lb" x="108" y="150" text-anchor="middle">努力追赶中</text>
+<text class="lb" x="246" y="222" text-anchor="middle">老师与学生</text>
+</svg>
+<div class="hubtag gray" style="left:50%;top:25%">AMD 对 NVIDIA</div>
+${node('women',0,22,25,'苏姿丰 Lisa Su')}${node('men',0,78,25,'黄仁勋 Jensen')}
+${node('women',1,50,70,'李飞飞 Fei-Fei')}${node('men',1,84,81,'Andrej')}
+</div></div>
+<div class="cluster"><h3>投资人朋友圈</h3><div class="sub">一个教创业，一个帮找钱</div>
+<div class="map" style="aspect-ratio:360/190"><svg viewBox="0 0 360 190" preserveAspectRatio="none">
+<line class="ln" x1="88" y1="82" x2="272" y2="82"/>
+<text class="lb" x="180" y="66" text-anchor="middle">都帮创业者找钱找方向</text>
+</svg>
+<div class="hubtag blue" style="left:50%;top:58%">创业者</div>
+${node('men',3,24,43,'Paul Graham')}${node('men',4,76,43,'Naval Ravikant')}
+</div></div>`;
+window.scrollTo(0,0)}
 fetch('archive.json?t='+Date.now()).then(r=>r.json()).then(d=>{if(d.days&&d.days.length)ARCHIVE=d;home()}).catch(()=>home());
 home();
 </script></body></html>
