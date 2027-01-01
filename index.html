@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>People 人物灵感</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f5f4;color:#222;text-align:center}
+.wrap{max-width:960px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:30px;margin:8px 0 4px}.sub{color:#666;margin:0 0 22px}
+h2{font-size:20px;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e3e6e3;border-radius:16px;padding:20px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:170px}
+.card h3{margin:0 0 8px;font-size:19px}.card h3 a{color:#1456b8;text-decoration:none}
+.who{color:#555;font-size:14px;line-height:1.6;margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.links a{background:#eef4ff;color:#1456b8;border:1px solid #c9dcff;border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none}
+.today{background:#fff;border:1px solid #e3e6e3;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.today .date{color:#888;font-size:13px;margin-bottom:10px}
+.today ul{list-style:none;padding:0;margin:0}.today li{padding:8px 0;border-top:1px solid #f0f0f0;line-height:1.7;font-size:15px}
+.today li:first-child{border-top:none}.today a{color:#1456b8;text-decoration:none}
+.note{color:#888;font-size:13px;line-height:1.8;margin-top:34px}
+</style></head><body><div class="wrap">
+<h1>People 人物灵感</h1>
+<p class="sub">聪明人今天做了什么 · 点名字就能关注</p>
+
+<h2>今日动态</h2>
+<div class="today"><div class="date" id="today-date">加载中…</div><ul id="today-list"></ul></div>
+
+<h2>关注的人</h2>
+<div class="grid" id="people"></div>
+
+<p class="note">每天中午左右更新今日动态，只写核实到的事，查不到就说没新消息。<br>账号都核对过才放进来，点开就是她的主页。想加人，在 Muse 那个窗口说一声就行。</p>
+</div>
+<script>
+const PEOPLE=[
+{name:"recky_yy",who:"AI 算法工程师、PhD，在美国 20 多年，写医疗 AI、科技、职场和日常",links:[["微博","https://m.weibo.cn/n/recky_yy"]]},
+{name:"苏姿丰 Lisa Su",who:"AMD 董事长兼 CEO，带 AMD 从低谷打回 AI 芯片牌桌",links:[["X","https://x.com/lisasu"],["LinkedIn","https://www.linkedin.com/in/lisasu-amd"]]},
+{name:"李飞飞 Fei-Fei Li",who:"斯坦福教授、ImageNet 创建者，被称作 AI 教母",links:[["X","https://x.com/drfeifei"],["LinkedIn","https://www.linkedin.com/in/fei-fei-li-4541247"],["Substack","https://drfeifei.substack.com"]]},
+{name:"Mira Murati",who:"前 OpenAI CTO，现在自己创业做 Thinking Machines Lab",links:[["X","https://x.com/miramurati"]]},
+{name:"Daniela Amodei",who:"Anthropic 联合创始人兼总裁，管业务那一摊",links:[["X","https://x.com/DanielaAmodei"],["LinkedIn","https://www.linkedin.com/in/daniela-amodei-790bb22a/"]]},
+{name:"Lilian Weng 翁荔",who:"AI 研究员，写了很多年的 Lil'Log 博客，讲 Agent 和大模型像教材一样清楚",links:[["X","https://x.com/lilianweng"],["博客 Lil'Log","https://lilianweng.github.io/"],["GitHub","https://github.com/lilianweng"]]}
+];
+document.getElementById('people').innerHTML=PEOPLE.map(p=>
+ `<div class="card"><h3><a href="${p.links[0][1]}" target="_blank" rel="noopener">${p.name}</a></h3><p class="who">${p.who}</p><div class="links">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></div>`).join('');
+fetch('today.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+ document.getElementById('today-date').textContent=d.date||'';
+ document.getElementById('today-list').innerHTML=(d.items||[]).map(i=>
+  `<li>${i.url?`<a href="${i.url}" target="_blank" rel="noopener">${i.name}</a>`:i.name}：${i.text}</li>`).join('')||'<li>今天还没更新，中午再来看看。</li>';
+}).catch(()=>{document.getElementById('today-date').textContent='';document.getElementById('today-list').innerHTML='<li>今天还没更新，中午再来看看。</li>';});
+</script></body></html>
