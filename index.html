@@ -70,7 +70,15 @@ function hub(h){H=h;$('sw').className=h==='women'?'on':'';$('sm').className=h===
 function fmtDay(d){const[y,m,dd]=d.split('-');return (+m)+'月'+(+dd)+'日'}
 function pickDay(d){SEL=d;home()}
 function stepDay(dir){const ds=ARCHIVE.days.map(x=>x.date);let i=ds.indexOf(SEL)+dir;if(i<0||i>=ds.length)return;SEL=ds[i];home()}
-function home(){$('detail').classList.add('hidden');$('nav').classList.add('hidden');$('home').classList.remove('hidden');
+let RESUME={};try{RESUME=JSON.parse(localStorage.getItem('people-resume-v1')||'{}')}catch(e){}
+let INDETAIL=false;
+function rkey(){return H+':'+D[H][I].name}
+function saveResume(){if(!INDETAIL)return;const k=rkey();const r=RESUME[k]||{y:{}};r.tab=T;r.y=r.y||{};r.y[T]=window.scrollY;r.ts=Date.now();RESUME[k]=r;try{localStorage.setItem('people-resume-v1',JSON.stringify(RESUME))}catch(e){}}
+let saveT=null;window.addEventListener('scroll',()=>{if(!INDETAIL)return;clearTimeout(saveT);saveT=setTimeout(saveResume,120)},{passive:true});
+window.addEventListener('pagehide',saveResume);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveResume()});
+function restoreScroll(){const r=RESUME[rkey()];const y=(r&&r.y&&r.y[T])||0;requestAnimationFrame(()=>{window.scrollTo(0,y);setTimeout(()=>window.scrollTo(0,y),60)})}
+function home(){saveResume();INDETAIL=false;$('detail').classList.add('hidden');$('nav').classList.add('hidden');$('home').classList.remove('hidden');
 const days=[...ARCHIVE.days].sort((a,b)=>b.date.localeCompare(a.date));ARCHIVE.days=days;
 if(!SEL||!days.some(x=>x.date===SEL))SEL=days[0].date;
 const idx=days.findIndex(x=>x.date===SEL);
@@ -84,10 +92,10 @@ const items=(day.items||[]).filter(x=>names.some(n=>n.includes(x.name)||x.name.i
 const isToday=SEL===new Date().toLocaleDateString('sv-SE');
 $('today').innerHTML='<b>'+(isToday?'今日':fmtDay(SEL))+'</b>'+(items.length?items.map(x=>`<div>${x.url?`<a href="${x.url}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)} ${esc(x.text)}</div>`).join(''):'<div>暂无新消息</div>');
 window.scrollTo(0,0)}
-function openP(i){I=i;T='story';render()}
-function step(d){I=(I+d+D[H].length)%D[H].length;T='story';render()}
-function tab(t){T=t;render(false)}
-function render(top=true){const p=D[H][I];
+function openP(i){I=i;const r=RESUME[rkey()];T=(r&&r.tab)||'story';render(false);restoreScroll()}
+function step(d){saveResume();I=(I+d+D[H].length)%D[H].length;const r=RESUME[rkey()];T=(r&&r.tab)||'story';render(false);restoreScroll()}
+function tab(t){saveResume();T=t;render(false);restoreScroll()}
+function render(top=true){INDETAIL=true;const p=D[H][I];
 $('home').classList.add('hidden');$('detail').classList.remove('hidden');$('nav').classList.remove('hidden');
 let body='';
 if(T==='story'){const paras=(Array.isArray(p.story)?p.story:[p.story]).map(t=>`<p>${esc(t).replace(/^(\d{4} 年)/,'<b class="yr">$1</b>')}</p>`).join('');body=`<div class="panel">${paras}<div class="borrow">${esc(p.borrow)}</div></div>`}
