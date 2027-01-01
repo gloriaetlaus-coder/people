@@ -27,7 +27,7 @@ h1{font-size:32px;white-space:nowrap;margin:0;letter-spacing:.5px;text-align:cen
 .row .go{margin-left:auto;color:#bbb;font-size:20px;flex:none}
 .head{text-align:center;padding:8px 0 4px}
 .head img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center top}
-.head h2{font-size:21px;margin:10px 0 3px}.head .s{color:#178a50;font-size:15px;font-weight:700}.head .b{color:#555;font-size:13.5px;font-weight:500;margin-top:4px}
+.head h2{font-size:21px;margin:10px 0 3px}.head h2 a.ext{font-weight:700}.head .s{color:#178a50;font-size:15px;font-weight:700}.head .b{color:#555;font-size:13.5px;font-weight:500;margin-top:4px}
 .tabs{display:flex;gap:8px;margin:16px 0 12px}
 .tabs button{flex:1;border:1px solid #dbe5f5;background:#fff;color:#1456b8;font-size:15px;padding:11px 0;border-radius:12px;cursor:pointer}
 .tabs button.on{background:#1456b8;color:#fff;font-weight:700}
@@ -140,6 +140,8 @@ persistHome();if(restore)restoreHomeScroll();else window.scrollTo(0,0)}
 function openP(i){saveHome();I=i;const r=RESUME[rkey()];T=(r&&r.tab)||'story';render(false);restoreScroll()}
 function step(d){saveResume();I=(I+d+D[H].length)%D[H].length;const r=RESUME[rkey()];T=(r&&r.tab)||'story';render(false);restoreScroll()}
 function tab(t){saveResume();T=t;render(false);restoreScroll()}
+const SITE={'苏姿丰 Lisa Su':'https://www.amd.com','李飞飞 Fei-Fei Li':'https://drfeifei.substack.com','Mira Murati':'https://thinkingmachines.ai','Daniela Amodei':'https://www.anthropic.com','Lilian Weng 翁荔':'https://lilianweng.github.io/','黄仁勋 Jensen Huang':'https://www.nvidia.com','Andrej Karpathy':'https://karpathy.ai','Dario Amodei':'https://darioamodei.com','Paul Graham':'https://paulgraham.com','Naval Ravikant':'https://nav.al'};
+function nameLink(p){const u=SITE[p.name];return u?`<a class="ext" href="${u}" target="_blank" rel="noopener">${esc(p.name)}</a>`:esc(p.name)}
 function render(top=true){INDETAIL=true;const p=D[H][I];
 $('home').classList.add('hidden');$('rel').classList.add('hidden');$('detail').classList.remove('hidden');$('nav').classList.remove('hidden');
 let body='';
@@ -148,7 +150,7 @@ else if(T==='time')body=`<div class="panel"><ul class="tl">${p.timeline.map((t,t
 else body=p.links.map(l=>`<a class="lk" href="${l[1]}" target="_blank" rel="noopener"><span>${esc(l[0])}</span><span>›</span></a>`).join('');
 hideMini();lastY=window.scrollY;
 $('mini').innerHTML=`<div class="miniin"><div class="minirow"><img src="${p.photo}" alt=""><span class="mn">${esc(p.name)}</span><span class="mf">${esc(p.formal||'')}</span></div><div class="minitabs"><button class="${T==='story'?'on':''}" onclick="tab('story')">故事</button><button class="${T==='time'?'on':''}" onclick="tab('time')">时间线</button><button class="${T==='links'?'on':''}" onclick="tab('links')">链接</button></div></div>`;
-$('detail').innerHTML=`<div class="head"><img src="${p.photo}" alt=""><h2>${esc(p.name)}</h2><div class="s">${esc(p.short||'')}</div><div class="b">${esc(p.nat||'')} · ${esc(p.age||'')} · ${esc(p.formal||'')}</div></div>
+$('detail').innerHTML=`<div class="head"><img src="${p.photo}" alt=""><h2>${nameLink(p)}</h2><div class="s">${esc(p.short||'')}</div><div class="b">${esc(p.nat||'')} · ${esc(p.age||'')} · ${esc(p.formal||'')}</div></div>
 <div class="tabs"><button class="${T==='story'?'on':''}" onclick="tab('story')">故事</button><button class="${T==='time'?'on':''}" onclick="tab('time')">时间线</button><button class="${T==='links'?'on':''}" onclick="tab('links')">链接</button></div>${body}`;
 if(top)window.scrollTo(0,0)}
 let TX=null,TY=null;
