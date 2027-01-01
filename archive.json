@@ -2,7 +2,23 @@
  "days": [
   {
    "date": "2027-01-01",
-   "items": []
+   "items": [
+    {
+     "name": "苏姿丰 Lisa Su",
+     "url": "https://news.cnyes.com/news/id/6710858",
+     "text": "2026年12月30日 SemiAnalysis 年终节目看好 AMD 新一代 Venice 服务器 CPU，分析师说她2026年11月定的2027年服务器收入翻倍目标可能还保守。别人都在抢 GPU 时，她押的 CPU 也开始被看见。"
+    },
+    {
+     "name": "李飞飞 Fei-Fei Li",
+     "url": "https://nexttold.com/news/2026-12-27-world-labs-marble-discontinued/",
+     "text": "她创办的 World Labs 在2026年11月被 AMD 收购后，旧产品 Marble 将在2027年1月8日关闭，文件直链保留到2027年2月28日，官方让用户提前下载、转去新产品 Atlas。被收购后先砍旧产品线，留下的才是主线。"
+    },
+    {
+     "name": "Dario Amodei",
+     "url": "https://www.thehindubusinessline.com/info-tech/ai-safety-takes-centre-stage-as-anthropic-microsoft-ceos-call-for-stronger-safeguards/article71875089.ece",
+     "text": "2026年12月30日他在 X 上说，Anthropic 2027年把安全放第一，哪怕拖慢新模型也要先把安全做强，还支持用安全达标程度来决定一家实验室能用多少算力。领先没用，如果东西会被偷走。"
+    }
+   ]
   }
  ]
 }
