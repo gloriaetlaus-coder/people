@@ -32,7 +32,7 @@ h1{font-size:32px;white-space:nowrap;margin:0;letter-spacing:.5px;text-align:cen
 .tabs button{flex:1;border:1px solid #dbe5f5;background:#fff;color:#1456b8;font-size:15px;padding:11px 0;border-radius:12px;cursor:pointer}
 .tabs button.on{background:#1456b8;color:#fff;font-weight:700}
 .panel{background:#fff;border-radius:16px;padding:16px;font-size:15.5px;line-height:1.8}
-.panel p{margin:0 0 14px}.panel p:last-of-type{margin-bottom:0}.panel .yr{color:#1456b8}.recent{margin-top:20px;border-top:1px solid #eef0ee;padding-top:14px}.recent h3{margin:0 0 8px;font-size:16px;color:#178a50}.recent ul{margin:0;padding-left:18px}.recent li{margin:0 0 8px}
+.panel p{margin:0 0 14px}.panel p:last-of-type{margin-bottom:0}.panel .yr{color:#1456b8}.recent{background:linear-gradient(160deg,#fff7e0,#fffdf4 70%);border:1.5px solid #f3df9e;border-radius:16px;padding:15px 16px 7px;margin:0 0 18px;box-shadow:0 1px 6px rgba(190,150,40,.10)}.recent h3{margin:0;font-size:17px;color:#9a6b00;text-align:center}.recent .rsub{text-align:center;color:#b08a2e;font-size:12.5px;margin:2px 0 10px}.recent ul{margin:0;padding:0;list-style:none}.recent li{margin:0 0 10px;padding-top:10px;border-top:1px dashed #eed9a0;line-height:1.65}.recent li:first-child{border-top:0;padding-top:0}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{display:flex;gap:12px;padding:7px 0;border-top:1px solid #f0f0f0;font-size:14.5px;line-height:1.55}
 .tl li:first-child{border-top:0}.tl b{color:#1456b8;flex:none;width:52px}
@@ -145,7 +145,7 @@ function nameLink(p){const u=SITE[p.name];return u?`<a class="ext" href="${u}" t
 function render(top=true){INDETAIL=true;const p=D[H][I];
 $('home').classList.add('hidden');$('rel').classList.add('hidden');$('detail').classList.remove('hidden');$('nav').classList.remove('hidden');
 let body='';
-if(T==='story'){const paras=(Array.isArray(p.story)?p.story:[p.story]).map(t=>`<p>${linkify(t).replace(/^(\d{4} 年)/,'<b class="yr">$1</b>')}</p>`).join('');body=`<div class="panel">${paras}<div class="recent"><h3>近况</h3><ul>${(p.recent||[]).map(x=>`<li>${linkify(x)}</li>`).join('')}</ul></div></div>`}
+if(T==='story'){const paras=(Array.isArray(p.story)?p.story:[p.story]).map(t=>`<p>${linkify(t).replace(/^(\d{4} 年)/,'<b class="yr">$1</b>')}</p>`).join('');body=`<div class="panel"><div class="recent"><h3>近况</h3><div class="rsub">最近在做什么</div><ul>${(p.recent||[]).map(x=>`<li>${linkify(x)}</li>`).join('')}</ul></div>${paras}</div>`}
 else if(T==='time')body=`<div class="panel"><ul class="tl">${p.timeline.map((t,ti)=>`<li><b>${t[0]}</b><span>${esc(t[1])}${ti===0&&p.nat?' · '+esc(p.nat):''}</span></li>`).join('')}</ul></div>`;
 else body=p.links.map(l=>`<a class="lk" href="${l[1]}" target="_blank" rel="noopener"><span>${esc(l[0])}</span><span>›</span></a>`).join('');
 hideMini();lastY=window.scrollY;
