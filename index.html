@@ -27,7 +27,7 @@ h1{font-size:32px;white-space:nowrap;margin:0;letter-spacing:.5px;text-align:cen
 .row .go{margin-left:auto;color:#bbb;font-size:20px;flex:none}
 .head{text-align:center;padding:8px 0 4px}
 .head img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center top}
-.head h2{font-size:21px;margin:10px 0 3px}.head .s{color:#666;font-size:14px}.head .b{color:#999;font-size:13px;margin-top:3px}
+.head h2{font-size:21px;margin:10px 0 3px}.head .s{color:#178a50;font-size:15px;font-weight:700}.head .b{color:#555;font-size:13.5px;font-weight:500;margin-top:4px}
 .tabs{display:flex;gap:8px;margin:16px 0 12px}
 .tabs button{flex:1;border:1px solid #dbe5f5;background:#fff;color:#1456b8;font-size:15px;padding:11px 0;border-radius:12px;cursor:pointer}
 .tabs button.on{background:#1456b8;color:#fff;font-weight:700}
@@ -93,7 +93,7 @@ let body='';
 if(T==='story'){const paras=(Array.isArray(p.story)?p.story:[p.story]).map(t=>`<p>${esc(t).replace(/^(\d{4} 年)/,'<b class="yr">$1</b>')}</p>`).join('');body=`<div class="panel">${paras}<div class="borrow">${esc(p.borrow)}</div></div>`}
 else if(T==='time')body=`<div class="panel"><ul class="tl">${p.timeline.map((t,ti)=>`<li><b>${t[0]}</b><span>${esc(t[1])}${ti===0&&p.nat?' · '+esc(p.nat):''}</span></li>`).join('')}</ul></div>`;
 else body=p.links.map(l=>`<a class="lk" href="${l[1]}" target="_blank" rel="noopener"><span>${esc(l[0])}</span><span>›</span></a>`).join('');
-$('detail').innerHTML=`<div class="head"><img src="${p.photo}" alt=""><h2>${esc(p.name)}</h2><div class="s">${esc(p.short||'')}</div><div class="b">${esc(p.born||'')}${p.nat?' · '+esc(p.nat):''}</div></div>
+$('detail').innerHTML=`<div class="head"><img src="${p.photo}" alt=""><h2>${esc(p.name)}</h2><div class="s">${esc(p.short||'')}</div><div class="b">${esc(p.nat||'')} · ${esc(p.age||'')} · ${esc(p.formal||'')}</div></div>
 <div class="tabs"><button class="${T==='story'?'on':''}" onclick="tab('story')">故事</button><button class="${T==='time'?'on':''}" onclick="tab('time')">时间线</button><button class="${T==='links'?'on':''}" onclick="tab('links')">链接</button></div>${body}`;
 if(top)window.scrollTo(0,0)}
 let TX=null,TY=null;
