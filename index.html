@@ -103,6 +103,9 @@ h1{font-size:32px;white-space:nowrap;margin:0;letter-spacing:.5px;text-align:cen
 .row.frosted{opacity:.92;filter:saturate(.88)}
 .row.frosted::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.24);backdrop-filter:blur(.55px);-webkit-backdrop-filter:blur(.55px);pointer-events:none;border-radius:16px}
 .row.frosted img{filter:blur(.4px)}
+.ava{position:relative;flex:none;display:inline-block;line-height:0}
+.newdot{position:absolute;top:-4px;right:-4px;width:19px;height:19px;border-radius:50%;background:#ff5a3c;color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(255,90,60,.45);z-index:2}
+.node .newdot{top:-2px;right:8px}
 .daynav .dclear{flex:none;background:#eef7f1;color:#178a50;border-radius:999px;padding:9px 12px;font-size:13.5px}
 .calbtns{display:flex;gap:8px;margin-top:12px}.calbtns .calclose{margin-top:0;flex:1}.calbtns .calall{flex:1;border:0;background:#eef7f1;color:#178a50;border-radius:12px;padding:11px 0;font-size:14.5px;font-weight:700;cursor:pointer}
 .daynav .curbtn{flex:1;margin:0 8px;background:#fff;border:1px solid #dbe5f5;color:#222;border-radius:999px;padding:9px 10px;font-size:14.5px;font-weight:700;cursor:pointer}
@@ -166,7 +169,7 @@ const idx=days.findIndex(x=>x.date===SEL);
 $('dcur').textContent=SEL.slice(0,4)+'年'+fmtDay(SEL)+(SEL===todayStr()?' · 今天':'')+' ▾';
 $('dprev').disabled=idx>=days.length-1;$('dnext').disabled=idx<=0;
 $('dclear').classList.toggle('hidden',!FOCUS);
-$('list').innerHTML=D[H].map((p,i)=>`<button class="row${FOCUS&&p.added!==SEL?' frosted':''}" data-added="${p.added||''}" onclick="openP(${i})"><img src="${p.photo}" alt=""><span style="min-width:0"><div class="l1"><span class="n">${esc(p.name)}</span><span class="a">${p.age?esc(p.age)+' · ':''}<span class="g">${esc(p.formal||'')}</span></span></div><div class="s">${esc(p.short||'')}</div></span><span class="go">›</span></button>`).join('');
+$('list').innerHTML=D[H].map((p,i)=>`<button class="row${FOCUS&&p.added!==SEL?' frosted':''}" data-added="${p.added||''}" onclick="openP(${i})"><span class="ava"><img src="${p.photo}" alt="">${p.added===(FOCUS?SEL:todayStr())?'<i class="newdot">新</i>':''}</span><span style="min-width:0"><div class="l1"><span class="n">${esc(p.name)}</span><span class="a">${p.age?esc(p.age)+' · ':''}<span class="g">${esc(p.formal||'')}</span></span></div><div class="s">${esc(p.short||'')}</div></span><span class="go">›</span></button>`).join('');
 const names=D[H].map(p=>p.name);
 const day=days[idx]||{items:[]};
 const items=(day.items||[]).filter(x=>names.some(n=>n.includes(x.name)||x.name.includes(n.split(' ')[0])));
@@ -196,12 +199,10 @@ if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
 if(!$('home').classList.contains('hidden')){if(dx<0&&H==='women')hub('men');else if(dx>0&&H==='men')hub('women')}
 else step(dx<0?1:-1)},{passive:true});
 
-function node(h,name,x,y,label){const i=D[h].findIndex(p=>p.name===name);const p=D[h][i];return `<button class="node" style="left:${x}%;top:${y}%" onclick="openFrom('${h}',${i})"><img src="${p.photo}" alt=""><span>${label}</span></button>`}
+function node(h,name,x,y,label){const i=D[h].findIndex(p=>p.name===name);const p=D[h][i];return `<button class="node" style="left:${x}%;top:${y}%" onclick="openFrom('${h}',${i})"><span class="ava"><img src="${p.photo}" alt="">${p.added===(FOCUS?SEL:todayStr())?'<i class="newdot">新</i>':''}</span><span>${label}</span></button>`}
 function openFrom(h,i){saveHome();H=h;VIEW=h;$('sw').className=h==='women'?'on':'';$('sm').className=h==='men'?'on':'';$('rel').classList.add('hidden');openP(i)}
 function showRel(){saveResume();saveHome();INDETAIL=false;VIEW='rel';hideMini();$('home').classList.add('hidden');$('rel').classList.add('hidden');$('detail').classList.add('hidden');$('nav').classList.add('hidden');$('rel').classList.remove('hidden');
-$('rel').innerHTML=`
-<button class="relback" onclick="home(true)">‹ 回首页</button>
-<div class="cluster c1"><h3>✦ OpenAI 出走组</h3><div class="sub">各开一家</div>
+const CL=[{m:[['women','Mira Murati'],['women','Lilian Weng 翁荔'],['men','Andrej Karpathy'],['women','Daniela Amodei'],['men','Dario Amodei']],h:`<div class="cluster c1"><h3>✦ OpenAI 出走组</h3><div class="sub">各开一家</div>
 <div class="map" style="aspect-ratio:360/330"><svg viewBox="0 0 360 330" preserveAspectRatio="none">
 <path class="ln" d="M180 62 Q126 80 72 150"/><path class="ln" d="M180 62 Q234 80 288 150"/>
 <path class="ln" d="M180 62 Q139 136 98 262"/><path class="ln" d="M288 150 Q275 180 262 262"/>
@@ -214,8 +215,7 @@ $('rel').innerHTML=`
 <div class="hubtag" style="left:50%;top:47%">OpenAI</div>
 ${node('women','Mira Murati',50,19,'Mira Murati')}${node('women','Lilian Weng 翁荔',20,45,'Lilian Weng')}${node('men','Andrej Karpathy',80,45,'Andrej Karpathy')}
 ${node('women','Daniela Amodei',27,79,'Daniela Amodei')}${node('men','Dario Amodei',73,79,'Dario Amodei')}
-</div></div>
-<div class="cluster c2"><h3>⚡ 芯片双雄对决</h3><div class="sub">AMD · NVIDIA</div>
+</div></div>`},{m:[['women','苏姿丰 Lisa Su'],['men','黄仁勋 Jensen Huang'],['women','李飞飞 Fei-Fei Li'],['men','Andrej Karpathy']],h:`<div class="cluster c2"><h3>⚡ 芯片双雄对决</h3><div class="sub">AMD · NVIDIA</div>
 <div class="map" style="aspect-ratio:360/310"><svg viewBox="0 0 360 310" preserveAspectRatio="none">
 <path class="ln" d="M78 78 Q180 52 282 78"/><path class="ln" d="M282 78 Q231 122 180 218"/>
 <path class="ln" d="M78 78 Q129 122 180 218"/><path class="ln" d="M180 218 Q241 209 302 252"/>
@@ -227,8 +227,7 @@ ${node('women','Daniela Amodei',27,79,'Daniela Amodei')}${node('men','Dario Amod
 <div class="hubtag gray" style="left:50%;top:25%">AMD 对 NVIDIA</div>
 ${node('women','苏姿丰 Lisa Su',22,25,'苏姿丰 Lisa Su')}${node('men','黄仁勋 Jensen Huang',78,25,'黄仁勋 Jensen')}
 ${node('women','李飞飞 Fei-Fei Li',50,70,'李飞飞 Fei-Fei')}${node('men','Andrej Karpathy',84,81,'Andrej')}
-</div></div>
-<div class="cluster c3"><h3>💰 投资人朋友圈</h3><div class="sub">YC · AngelList · Stripe</div>
+</div></div>`},{m:[['men','Paul Graham'],['men','Naval Ravikant'],['men','Patrick Collison'],['women','Daniela Amodei']],h:`<div class="cluster c3"><h3>💰 投资人朋友圈</h3><div class="sub">YC · AngelList · Stripe</div>
 <div class="map" style="aspect-ratio:360/340"><svg viewBox="0 0 360 340" preserveAspectRatio="none">
 <path class="ln" d="M79 68 Q180 40 281 68"/><path class="ln" d="M79 68 Q112 130 180 177"/>
 <path class="ln" d="M180 177 Q216 232 180 286"/>
@@ -238,8 +237,7 @@ ${node('women','李飞飞 Fei-Fei Li',50,70,'李飞飞 Fei-Fei')}${node('men','A
 </svg>
 ${node('men','Paul Graham',22,20,'Paul Graham')}${node('men','Naval Ravikant',78,20,'Naval Ravikant')}
 ${node('men','Patrick Collison',50,52,'Patrick Collison')}${node('women','Daniela Amodei',50,84,'Daniela Amodei')}
-</div></div>
-<div class="cluster c4"><h3>✿ 把难用的变简单</h3><div class="sub">设计 · 收钱</div>
+</div></div>`},{m:[['women','Melanie Perkins'],['men','Patrick Collison']],h:`<div class="cluster c4"><h3>✿ 把难用的变简单</h3><div class="sub">设计 · 收钱</div>
 <div class="map" style="aspect-ratio:360/230"><svg viewBox="0 0 360 230" preserveAspectRatio="none">
 <path class="ln" d="M94 104 Q180 66 266 104"/>
 <text class="lb" x="94" y="168" text-anchor="middle">设计人人能用</text>
@@ -247,7 +245,11 @@ ${node('men','Patrick Collison',50,52,'Patrick Collison')}${node('women','Daniel
 </svg>
 <div class="hubtag pink" style="left:50%;top:82%">同一种本事</div>
 ${node('women','Melanie Perkins',26,45,'Melanie Perkins')}${node('men','Patrick Collison',74,45,'Patrick Collison')}
-</div></div>`;
+</div></div>`}];
+/* 当天新人物所在板块置顶：按板块内最新 added 倒序，同日新人数多的在前 */
+CL.forEach(c=>{c.latest='';c.fresh=0;c.m.forEach(([h,n])=>{const q=D[h].find(x=>x.name===n);if(q){if((q.added||'')>c.latest)c.latest=q.added||'';if(q.added===todayStr())c.fresh++}})});
+CL.sort((a,b)=>b.latest.localeCompare(a.latest)||b.fresh-a.fresh);
+$('rel').innerHTML='<button class="relback" onclick="home(true)">‹ 回首页</button>'+CL.map(c=>c.h).join('');
 persistHome();restoreHomeScroll()}
 function restoreView(){if(VIEW==='rel')showRel();else home(true)}
 fetch('archive.json?t='+Date.now()).then(r=>r.json()).then(d=>{if(d.days&&d.days.length)ARCHIVE=d;if(!INDETAIL)restoreView()}).catch(()=>{});
