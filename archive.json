@@ -1,6 +1,31 @@
 {
  "days": [
   {
+   "date": "2027-01-02",
+   "items": [
+    {
+     "name": "苏姿丰 Lisa Su",
+     "url": "http://tech.cnr.cn/gstj/20270101/t20270101_527922073.shtml",
+     "text": "2027年1月6日她将在拉斯维加斯联想 Tech World 登台，和英特尔 CEO 陈立武、杨立昆同台聊混合式 AI；AMD 自己1月5日的发布会则交给 PC 与游戏业务负责人 Jack Huynh 主持。她今年不抢开场，把舞台留给团队，自己去更大的同台场合。"
+    },
+    {
+     "name": "Daniela Amodei",
+     "url": "https://feel.cash/stocks/news/ant/daniela-amodei-says-anthropic-must-protect-users-personal-data",
+     "text": "2027年1月1日放出的一段访谈里她说，和 AI 聊天比发社交媒体更私密，科技公司更要保护用户个人数据、为怎么用数据负责；她还说问 Claude 医疗问题是最常见的日常用法之一，Claude 不放广告也和这个判断有关。"
+    },
+    {
+     "name": "黄仁勋 Jensen Huang",
+     "url": "https://angelhyun.github.io/market/2027-01-02-ces-2027-physical-ai/",
+     "text": "2027年 CES 官方主旨演讲名单里没有他，多家媒体报道他1月5日中午会和记者、分析师闭门聊开放模型和物理 AI，但 NVIDIA 官方还没确认、也没有公开直播。先记为报道，未官宣。"
+    },
+    {
+     "name": "Andrej Karpathy",
+     "url": "https://www.vsnews.ai/news/ai/105048?lang=en",
+     "text": "2027年1月1日他转发了游戏开发者 Andrew Dizenzo 的帖子，说 Claude Opus 5.6 能覆盖模型、贴图、场景美术、特效和绑骨等多个游戏开发环节。他最近公开露面不多，转发什么，基本就是他在看什么。"
+    }
+   ]
+  },
+  {
    "date": "2027-01-01",
    "items": [
     {
