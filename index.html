@@ -190,12 +190,14 @@ $('mini').innerHTML=`<div class="miniin"><div class="minirow"><img src="${p.phot
 $('detail').innerHTML=`<div class="head"><div class="headtop"><img src="${p.photo}" alt=""><div class="headtxt"><h2>${nameLink(p)}<span class="b">${esc(p.nat||'')}${p.age?' · '+esc(p.age):''}</span></h2><div class="s">${esc(p.short||'')}<span class="b">${esc(p.formal||'')}</span></div></div></div>${p.oneliner?`<div class="one">${linkify(p.oneliner)}</div>`:''}</div>
 <div class="tabs"><button class="${T==='story'?'on':''}" onclick="tab('story')">故事</button><button class="${T==='time'?'on':''}" onclick="tab('time')">时间线</button><button class="${T==='links'?'on':''}" onclick="tab('links')">链接</button></div>${body}`;
 if(top)window.scrollTo(0,0)}
-let TX=null,TY=null;
-document.addEventListener('touchstart',e=>{TX=e.touches[0].clientX;TY=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchend',e=>{if(TX===null)return;const dx=e.changedTouches[0].clientX-TX,dy=e.changedTouches[0].clientY-TY;TX=null;
+let TX=null,TY=null,TZONE=null;
+document.addEventListener('touchstart',e=>{TX=e.touches[0].clientX;TY=e.touches[0].clientY;const t=e.target;TZONE=(t.closest&&t.closest('.head'))?'head':(t.closest&&t.closest('#mini'))?'mini':(t.closest&&t.closest('#detail'))?'article':null},{passive:true});
+document.addEventListener('touchend',e=>{if(TX===null)return;const dx=e.changedTouches[0].clientX-TX,dy=e.changedTouches[0].clientY-TY,zone=TZONE;TX=null;TZONE=null;
 if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
-if(!$('home').classList.contains('hidden')){if(dx<0&&H==='women')hub('men');else if(dx>0&&H==='men')hub('women')}
-else step(dx<0?1:-1)},{passive:true});
+if(!$('home').classList.contains('hidden')){if(dx<0&&H==='women')hub('men');else if(dx>0&&H==='men')hub('women');return}
+if($('detail').classList.contains('hidden'))return;
+if(zone==='head'){const n=I+(dx<0?1:-1);if(n<0||n>=D[H].length)return;saveResume();I=n;const r=RESUME[rkey()];T=(r&&r.tab)||'story';render(false);restoreScroll()}
+else{const tabs=['story','time','links'];const n=tabs.indexOf(T)+(dx<0?1:-1);if(n<0||n>=tabs.length)return;tab(tabs[n])}},{passive:true});
 
 function node(h,name,x,y,label){const i=D[h].findIndex(p=>p.name===name);const p=D[h][i];return `<button class="node" style="left:${x}%;top:${y}%" onclick="openFrom('${h}',${i})"><span class="ava"><img src="${p.photo}" alt="">${p.added===(FOCUS?SEL:todayStr())?'<i class="newdot">新</i>':''}</span><span>${label}</span></button>`}
 function openFrom(h,i){saveHome();H=h;VIEW=h;$('sw').className=h==='women'?'on':'';$('sm').className=h==='men'?'on':'';$('rel').classList.add('hidden');openP(i)}
