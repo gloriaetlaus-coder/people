@@ -25,7 +25,7 @@ h1{font-size:32px;white-space:nowrap;margin:0;letter-spacing:.5px;text-align:cen
 .row .a{font-size:13.5px;color:#555;font-weight:500;margin-left:7px}
 .row .g{font-size:13.5px;color:#555;font-weight:500}
 .row .go{margin-left:auto;color:#bbb;font-size:20px;flex:none}
-.head{padding:8px 0 4px}.headtop{display:flex;align-items:center;gap:12px}.headtop img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center top;flex:none}.headtxt{min-width:0;text-align:left}.head h2{font-size:20px;margin:0 0 3px;white-space:nowrap}.head h2 a.ext{font-weight:700}.head .s{color:#178a50;font-size:14.5px;font-weight:700;white-space:nowrap}.head .b{color:#555;font-size:min(12.5px,2.65vw);letter-spacing:-.2px;font-weight:500;margin-top:4px;white-space:nowrap}.head .one{color:#333;font-size:14.5px;font-weight:600;margin-top:10px;white-space:nowrap;text-align:center}
+.head{padding:8px 0 4px}.headtop{display:flex;align-items:center;gap:10px}.headtop img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center top;flex:none}.headtxt{min-width:0;text-align:left}.head h2{font-size:20px;margin:0 0 3px;white-space:nowrap}.head h2 a.ext{font-weight:700}.head .s{color:#178a50;font-size:min(14.5px,3.45vw);font-weight:700;white-space:nowrap;letter-spacing:-.2px}.head .b{color:#555;font-size:min(12.5px,2.5vw);letter-spacing:-.2px;font-weight:500;white-space:nowrap;margin-left:5px;vertical-align:2px}.head .s .b{vertical-align:1px}.head .one{color:#333;font-size:14.5px;font-weight:600;margin-top:10px;white-space:nowrap;text-align:center}
 .tabs{display:flex;gap:8px;margin:16px 0 12px}
 .tabs button{flex:1;border:1px solid #dbe5f5;background:#fff;color:#1456b8;font-size:15px;padding:11px 0;border-radius:12px;cursor:pointer}
 .tabs button.on{background:#1456b8;color:#fff;font-weight:700}
@@ -187,7 +187,7 @@ else if(T==='time')body=`<div class="panel"><ul class="tl">${p.timeline.map((t,t
 else body=p.links.map(l=>`<a class="lk" href="${l[1]}" target="_blank" rel="noopener"><span>${esc(l[0])}</span><span>›</span></a>`).join('');
 hideMini();lastY=window.scrollY;
 $('mini').innerHTML=`<div class="miniin"><div class="minirow"><img src="${p.photo}" alt=""><span class="mn">${esc(p.name)}</span><span class="mf">${esc(p.formal||'')}</span></div><div class="minitabs"><button class="${T==='story'?'on':''}" onclick="tab('story')">故事</button><button class="${T==='time'?'on':''}" onclick="tab('time')">时间线</button><button class="${T==='links'?'on':''}" onclick="tab('links')">链接</button></div></div>`;
-$('detail').innerHTML=`<div class="head"><div class="headtop"><img src="${p.photo}" alt=""><div class="headtxt"><h2>${nameLink(p)}</h2><div class="s">${esc(p.short||'')}</div><div class="b">${esc(p.nat||'')} · ${esc(p.age||'')} · ${esc(p.formal||'')}</div></div></div>${p.oneliner?`<div class="one">${esc(p.oneliner)}</div>`:''}</div>
+$('detail').innerHTML=`<div class="head"><div class="headtop"><img src="${p.photo}" alt=""><div class="headtxt"><h2>${nameLink(p)}<span class="b">${esc(p.nat||'')}${p.age?' · '+esc(p.age):''}</span></h2><div class="s">${esc(p.short||'')}<span class="b">${esc(p.formal||'')}</span></div></div></div>${p.oneliner?`<div class="one">${esc(p.oneliner)}</div>`:''}</div>
 <div class="tabs"><button class="${T==='story'?'on':''}" onclick="tab('story')">故事</button><button class="${T==='time'?'on':''}" onclick="tab('time')">时间线</button><button class="${T==='links'?'on':''}" onclick="tab('links')">链接</button></div>${body}`;
 if(top)window.scrollTo(0,0)}
 let TX=null,TY=null;
